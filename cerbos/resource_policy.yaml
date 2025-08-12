@@ -1,0 +1,15 @@
+apiVersion: api.cerbos.dev/v1
+resourcePolicy:
+  version: "default"
+  resource: "user"
+  rules:
+    - actions: ["read"]
+      effect: EFFECT_ALLOW
+      roles: ["USER", "ADMIN"]
+
+    - actions: ["delete", "create"]
+      effect: EFFECT_ALLOW
+      roles: ["ADMIN"]
+      condition:
+        match:
+          expr: request.principal.id == request.resource.id

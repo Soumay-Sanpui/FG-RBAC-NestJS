@@ -1,0 +1,4 @@
+storage:
+  driver: disk
+  disk:
+    directory: /policies
